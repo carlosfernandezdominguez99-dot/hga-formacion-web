@@ -76,7 +76,7 @@ const CABINA = img('conductora-cabina', [480, 900], 'Conductora sonriendo al vol
 const CASCO = img('casco', [640, 1200], 'Trabajadora con casco, gafas y ropa de alta visibilidad', 1200, 800, '(max-width: 900px) 100vw, 540px', 'fetchpriority="high"');
 const GRUPOS = [['coche', 'Coche', ['B']], ['moto', 'Moto', ['A1', 'A2', 'A']], ['remolque', 'Remolque', ['B96', 'B+E']], ['camion', 'Camión, tráiler y autobús', ['C', 'C+E', 'D']]];
 
-const MINA = (carga) => img('mina', [640, 1100], 'Trabajadora con casco y chaleco delante de un camión de mina', 1100, 1100, '(max-width: 900px) 100vw, 60vw', carga === 'lazy' ? '' : 'fetchpriority="high"');
+const MINA = () => img('mina', [640, 1100], 'Trabajadora con casco y chaleco delante de un camión de mina', 1100, 1100, '(max-width: 900px) 100vw, 60vw', 'fetchpriority="high"');
 const COCHE = '<picture><source media="(max-width: 900px)" srcset="/img/cabecera-movil-520.webp 520w, /img/cabecera-movil-900.webp 900w" sizes="100vw"><img src="/img/cabecera-1200.webp" srcset="/img/cabecera-1200.webp 1200w, /img/cabecera-1976.webp 1976w" sizes="130vw" width="1976" height="796" alt="Coche de la autoescuela HGA" fetchpriority="high"></picture>';
 const hero = ({ foto, etiqueta, h1, texto, ctas, extra = '', clase = '', migas = '' }) => `<section class="hero oscuro ${clase}">${foto}<div class="caja">${migas}${etiqueta}<h1>${h1}</h1><p class="sub">${texto}</p>${ctas}${extra}</div></section>`;
 
@@ -95,11 +95,7 @@ const inicio = {
   }) + `${banner}
 <section class="seccion"><div class="caja"><div class="head"><p class="label">Formación</p><h2>Qué puedes sacarte con nosotros</h2><p>Desde el primer permiso hasta la formación obligatoria de tu profesión. Entra directo a lo que necesitas.</p></div>${areas}</div></section>
 
-<section class="andevalo oscuro">${MINA('lazy')}<div class="caja"><div>${logoCentro(calanas, ' loading="lazy"', '-negativo')}<h2>La autoescuela Carbajo Gento ya es HGA</h2><p class="sub">Seguimos en Calañas, con todo lo que se imparte en Aracena y el transporte profesional por delante. Ya estamos abiertos.</p>
-<ul class="accesos"><li><a href="/transporte-profesional">CAP y ADR</a></li><li><a href="/autoescuela#camion">Camión, tráiler y autobús</a></li><li><a href="/autoescuela">Coche, moto y remolque</a></li></ul>
-<div class="fila"><a class="boton calanas" href="${wa(calanas)}" target="_blank" rel="noopener">${iWa}WhatsApp Calañas</a><a class="boton claro" href="/autoescuela-calanas">Ver el centro</a></div></div></div></section>
-
-<section class="seccion suave"><div class="caja"><div class="head"><p class="label">Nuestros centros</p><h2>Elige el que te pille más cerca</h2><p>Los mismos cursos en Aracena y en Calañas. Escribe o llama directamente al tuyo.</p></div><div class="grid-2">${centros.map((c) => tarjetaCentro(c)).join('')}</div></div></section>
+<section class="seccion suave"><div class="caja"><div class="head"><p class="label">Nuestros centros</p><h2>Elige el que te pille más cerca</h2><p>Los mismos cursos en Aracena y en Calañas. Escribe o llama directamente al tuyo.</p></div><div class="grid-2">${centros.map((c) => tarjetaCentro(c)).join('')}</div><p class="union"><span><b>¿Eras de Carbajo Gento?</b> La autoescuela de Calañas se ha unido a HGA y ahora se llama HGA Andévalo.</span> <a href="/autoescuela-calanas">Conoce el centro</a></p></div></section>
 
 <section class="seccion"><div class="caja grid-2 ancha"><div><p class="label">Por qué HGA</p><h2>Formación seria, trato de pueblo</h2><p class="sub">Formamos a conductores y profesionales de toda la comarca. Sabemos que el tiempo de un transportista vale dinero, así que organizamos los cursos para que encajen con el trabajo, no al revés.</p><div class="fila"><a class="boton" href="/nuestros-centros">Conocer los centros</a></div></div>
 <ol class="razones"><li><h3>Dos centros, los mismos cursos</h3><p>En Aracena y en Calañas, sin desplazarte a Huelva o Sevilla para sacarte el CAP o renovar el ADR.</p></li><li><h3>Especialistas en transporte</h3><p>Camión, tráiler, autobús, CAP y ADR, con prioridad en el centro de Calañas.</p></li><li><h3>Prácticas a tu horario</h3><p>Los permisos de conducir puedes empezarlos cualquier mes.</p></li><li><h3>Formación bonificable</h3><p>Si eres empresa, gran parte de la formación puede bonificarse. Te ayudamos con la gestión.</p></li></ol></div></section>`,
