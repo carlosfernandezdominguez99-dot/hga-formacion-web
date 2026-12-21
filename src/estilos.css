@@ -78,7 +78,7 @@ a{color:inherit}
   .menu-boton{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:var(--niebla);border:0;border-radius:8px;font:700 1rem var(--texto);color:var(--negro);cursor:pointer;order:3}
   .menu-boton i{width:18px;height:9px;border-block:2.5px solid var(--negro)}
   .directo{margin-left:auto}
-  .cabecera .caja{min-height:79px}
+  .cabecera .caja{min-height:88px}
   #menu{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--linea);max-height:calc(100dvh - 79px);overflow:auto;box-shadow:0 24px 32px -20px rgb(11 22 24/.35)}
   #menu.abierto{display:block}
   #menu ul{flex-direction:column;gap:0;padding:8px 24px 24px}
