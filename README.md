@@ -1,71 +1,57 @@
-# Web HGA Formación
+# Web de HGA (hgaformacion.es)
 
-Sitio web estático (HTML + CSS, sin frameworks ni base de datos) del centro de formación
-HGA Formación, en Aracena.
+Web informativa de HGA Formación (Aracena) y HGA Andévalo (Calañas). HTML estático, sin base de datos, sin cookies y sin dependencias.
+
+## Cambiar contenido
+
+Todo lo que cambia a menudo está en la carpeta `datos/`. Se puede editar desde GitHub (abrir el archivo → lápiz → *Commit changes*). Vercel publica el cambio solo, en un minuto.
+
+| Qué | Archivo |
+|---|---|
+| Fechas de cursos | `datos/convocatorias.json` |
+| Cursos y precios | `datos/cursos.json` |
+| Teléfonos, direcciones, correos y horarios | `datos/centros.json` |
+
+### Añadir una convocatoria
+
+En `datos/convocatorias.json`, se escribe dentro de los corchetes de `"convocatorias"`:
+
+```json
+"convocatorias": [
+  {
+    "curso": "CAP de renovación",
+    "centro": "aracena",
+    "inicio": "2027-02-15",
+    "duracion": "35 horas",
+    "horario": "Viernes tarde y sábados",
+    "nota": "Plazas limitadas"
+  }
+],
+```
+
+- `centro`: `aracena` o `calanas`. `inicio`: año-mes-día. `duracion`, `horario` y `nota` son opcionales.
+- Entre una convocatoria y la siguiente va una coma.
+- Cuando pasa la fecha de inicio, desaparece sola. Si no queda ninguna, sale el mensaje «consúltanos las próximas fechas».
+
+### Poner el horario de un centro
+
+En `datos/centros.json`, rellenar `"horario"`. Por ejemplo: `"Lunes a viernes, de 9:30 a 13:30 y de 17:00 a 20:00"`. Vacío, sale un texto genérico.
 
 ## Estructura
 
-```
-index.html                  Portada
-cursos.html                 Cursos y precios (autoescuela, CAP/ADR, agroganadera, PRL-ITC)
-el-centro.html              Instalaciones y ubicación
-preguntas-frecuentes.html   FAQ (contenido que ayuda a posicionar en Google)
-contacto.html               Formulario y datos de contacto
-assets/style.css            Todos los estilos del sitio
-assets/logo.png             Logotipo
-```
+- `src/paginas.mjs`: textos de cada página. `src/legales.mjs`: páginas legales. `src/plantilla.mjs`: cabecera, pie y datos para Google.
+- `src/estilos.css`: diseño, con los colores del kit de marca al principio.
+- `src/estatico/`: logos, fotos, mapas y tipografías.
+- `vercel.json`: redirecciones 301 desde la web antigua y cabeceras de seguridad.
 
-No hay build ni dependencias: se abre `index.html` en el navegador y ya funciona.
+Para verla en el ordenador: `node build.mjs` genera la carpeta `public/`.
 
-## Cómo editar lo más habitual
+## Reglas del cliente
 
-**Cambiar un precio** → `cursos.html`. Cada curso es un bloque como este:
+- Los dos centros llevan siempre el mismo protagonismo.
+- El CAP se anuncia sin mencionar otras modalidades que la de los centros.
+- Se escribe «conductor profesional», no «camionero».
 
-```html
-<div class="price-row">
-  <div>
-    <div class="name">Permiso B</div>
-    <div class="desc">Automóviles de hasta 3.500 kg</div>
-  </div>
-  <div class="val">320 €</div>
-</div>
-```
+## Tipografías y licencias
 
-Solo hay que cambiar el número dentro de `<div class="val">`.
-
-**Añadir un curso nuevo** → copiar un bloque `price-row` entero y cambiarle el texto.
-
-**Cambiar textos** → están directamente en el HTML de cada página, sin código de por medio.
-
-**Cambiar colores o tipografías** → `assets/style.css`, al principio del archivo, en el bloque
-`:root` (hay una segunda copia de los mismos colores para el modo oscuro, más abajo).
-
-**Cambiar el teléfono** → aparece en `contacto.html` y en el pie de todas las páginas.
-
-## Formulario de contacto
-
-Ahora mismo el formulario de `contacto.html` es una demostración: no envía nada.
-Para que funcione sin necesidad de servidor propio se puede conectar a
-[Web3Forms](https://web3forms.com) (gratuito): se crea una clave y se sustituye el
-formulario por uno que haga POST a `https://api.web3forms.com/submit` con esa clave.
-
-## Publicar la web
-
-Cualquiera de estas opciones sirve, todas gratuitas para un sitio estático:
-
-- **GitHub Pages** — en el repositorio: *Settings → Pages → Source: Deploy from a branch →
-  main / (root)*. Queda publicada en `usuario.github.io/nombre-del-repo`.
-- **Vercel** — importar el repositorio en vercel.com, sin configuración: detecta que es
-  HTML estático. Permite conectar el dominio propio.
-- **Hosting propio** — subir los archivos por FTP a la carpeta pública del hosting.
-
-Para usar un dominio propio (por ejemplo `hgaformacion.es`), se apunta el DNS al proveedor
-elegido y se activa el certificado HTTPS, que en GitHub Pages y Vercel es automático.
-
-## Pendiente antes de publicar de verdad
-
-- Confirmar que todos los precios están actualizados.
-- Revisar las respuestas del FAQ con el centro (son un borrador razonable, no oficial).
-- Sustituir las ilustraciones por fotos reales de las instalaciones y los vehículos.
-- Añadir horario de atención concreto y enlaces reales a Instagram, Facebook y LinkedIn.
-- Conectar el formulario de contacto.
+El kit pide Gadugi y Lucida Sans, que son de pago para uso web. La web usa las del equipo si las tiene instaladas (Windows) y, si no, Selawik (de Microsoft, gemela de Gadugi) y Figtree cursiva (incluida en el kit), ambas con licencia libre OFL. Mapas: © OpenStreetMap (ODbL). Fotos de conductoras: Unsplash, uso comercial permitido.

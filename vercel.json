@@ -1,0 +1,646 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "",
+  "buildCommand": "node build.mjs",
+  "outputDirectory": "public",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/cursos-autoescuela-aracena-huelva",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/escuela-de-conductores-autoescuela",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/2/autoescuela-hga-formacion",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/4/tests-de-examen-autoescuela",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/tests-de-examen-autoescuela",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/categoria/2/cursos-autoescuela-aracena-huelva",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/quiero-apuntarme-al-carne-de-conducir",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/carne-de-conducir-online",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/amaxofobia",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/conduccion-eficiente",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/app-midgt-tu-carne-en-el-movil",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/aprobar-el-carnet-de-conducir",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/por-que-suspendo-el-carnet-de-conducir",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1541/por-que-suspendo-el-carnet-de-conducir",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1536/como-mirar-durante-la-conduccion",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1505/conduccion-eficiente-las-10-claves",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/como-conducir-con-lluvia-en-invierno",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/consejos-mantenimiento-coche-verano",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/consejos-para-viajar-en-coche",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/que-tengo-que-saber-sobre-la-senal-v16",
+      "destination": "/autoescuela",
+      "statusCode": 301
+    },
+    {
+      "source": "/camion-de-la-clase-c-y-un-remolque-e",
+      "destination": "/autoescuela#permiso-c-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-d",
+      "destination": "/autoescuela#permiso-d",
+      "statusCode": 301
+    },
+    {
+      "source": "/carne-tipo-c-camiones-rigidos-mma-3500-kg",
+      "destination": "/autoescuela#permiso-c",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-a-motocicleta-y-triciclo-de-motor-sin-limite-de-potencia-o-cilindrada",
+      "destination": "/autoescuela#permiso-a",
+      "statusCode": 301
+    },
+    {
+      "source": "/hgaformacion-permiso-a1",
+      "destination": "/autoescuela#permiso-a1",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-a2-motocicletas-de-hasta-35-kw-47-cv",
+      "destination": "/autoescuela#permiso-a2",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-b-automoviles-mma-hasta-3500-kg",
+      "destination": "/autoescuela#permiso-b",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-intensivo-permiso-b",
+      "destination": "/autoescuela#permiso-b",
+      "statusCode": 301
+    },
+    {
+      "source": "/hgaformacion-permiso-b-e",
+      "destination": "/autoescuela#permiso-b-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-intensivo-permiso-b-e",
+      "destination": "/autoescuela#permiso-b-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/como-conducir-un-remolque",
+      "destination": "/autoescuela#permiso-b-e",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-b96-conjuntos-de-vehiculos-mma-hasta-4250-kg",
+      "destination": "/autoescuela#permiso-b96",
+      "statusCode": 301
+    },
+    {
+      "source": "/vacaciones-en-caravana-que-permiso-necesito",
+      "destination": "/autoescuela#permiso-b96",
+      "statusCode": 301
+    },
+    {
+      "source": "/permiso-por-puntos",
+      "destination": "/autoescuela#recuperacion-de-puntos",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-transporte-profesional-en-aracena-huelva",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/categoria/3/cursos-transporte-profesional-en-aracena-huelva",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-cap-mercancias-y-viajeros",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/tacografo-digital",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/solicitar-tarjeta-tacografo-digital",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/falta-de-conductores-profesionales-en-espana",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/faltan-conductoresas-profesionales-en-espana",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/como-encontrar-trabajo-de-conductor",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1535/la-mujer-en-el-sector-del-transporte",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/ofertas-de-empleo-en-transporte-y-logistica",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/se-necesitan-conductoresas-profesionales-con-adr-y-cap",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/sistema-alcolock",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1537/alcolock",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/tania-formarme-en-hga-formacion-cambio-mi-vida",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/una-historia-de-superacion",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/el-ministerio-de-fomento-preve-cambios-en-la-formacion-cap",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/adr-obtencion-y-renovacion",
+      "destination": "/transporte-profesional#adr",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-adr-mercancias-peligrosas",
+      "destination": "/transporte-profesional#adr",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-adr-mercancias-peligrosas",
+      "destination": "/transporte-profesional#adr",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-adr-mercancias-peligrosas-basico-y-cisternas-obtencion-y-renovacion",
+      "destination": "/transporte-profesional#adr",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-cap-viajeros-ampliacion",
+      "destination": "/transporte-profesional#cap-ampliacion",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-cap-inicial-mercancias",
+      "destination": "/transporte-profesional#cap-inicial",
+      "statusCode": 301
+    },
+    {
+      "source": "/nuevos-conductores-profesionales-formados-con-el-curso-cap-inicial-de-mercancias",
+      "destination": "/transporte-profesional#cap-inicial",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-cap-reciclaje-35h",
+      "destination": "/transporte-profesional#cap-renovacion",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-cap-renovacion-mercancias-y-viajeros",
+      "destination": "/transporte-profesional#cap-renovacion",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1506/finalizado-otro-curso-cap-de-formacion-continua",
+      "destination": "/transporte-profesional#cap-renovacion",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-agroganaderos-en-aracena-huelva",
+      "destination": "/formacion-agroganadera",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/categoria/4/cursos-agroganaderos-en-aracena-huelva",
+      "destination": "/formacion-agroganadera",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-de-fitosanitarios-biocidas-y-bienestar-animal-en-el-transporte-explotaciones-y-mataderos",
+      "destination": "/formacion-agroganadera",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1504/veterinarioa-en-jabugo-huelva",
+      "destination": "/formacion-agroganadera",
+      "statusCode": 301
+    },
+    {
+      "source": "/aplicadora-de-biocidas-para-la-higiene-veterinaria",
+      "destination": "/formacion-agroganadera#biocidas",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-aplicador-de-biocidas-para-la-higiene-veterinaria",
+      "destination": "/formacion-agroganadera#biocidas",
+      "statusCode": 301
+    },
+    {
+      "source": "/bienestar-animal-en-explotaciones-porcinas",
+      "destination": "/formacion-agroganadera#bienestar-animal-porcino",
+      "statusCode": 301
+    },
+    {
+      "source": "/bienestar-animal-en-explotaciones-rumiantes",
+      "destination": "/formacion-agroganadera#bienestar-animal-rumiantes",
+      "statusCode": 301
+    },
+    {
+      "source": "/bienestar-animal-en-el-transporte",
+      "destination": "/formacion-agroganadera#bienestar-animal-transporte",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-de-bienestar-animal-en-el-transporte",
+      "destination": "/formacion-agroganadera#bienestar-animal-transporte",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/13/curso-bienestar-animal-en-el-transporte-permiso-b-e",
+      "destination": "/formacion-agroganadera#bienestar-animal-transporte",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1507/centro-homologado-para-bienestar-animal-en-el-transporte",
+      "destination": "/formacion-agroganadera#bienestar-animal-transporte",
+      "statusCode": 301
+    },
+    {
+      "source": "/curso-aplicador-fitosanitarios-basico-y-cualificado",
+      "destination": "/formacion-agroganadera#fitosanitarios",
+      "statusCode": 301
+    },
+    {
+      "source": "/aplicador-fitosanitarios",
+      "destination": "/formacion-agroganadera#fitosanitarios",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/9/aplicador-fitosanitarios",
+      "destination": "/formacion-agroganadera#fitosanitarios",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-prevencion-riesgos-laborales-en-aracena-huelva",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/categoria/5/cursos-prevencion-riesgos-laborales-en-aracena-huelva",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/formacion-bonificada-y-programada-para-empresas",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/formacionbonificada",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/las-empresas-eligen-hga-para-formar-a-sus-trabajadores",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/las-empresas-se-forman-con-hga-en-2019",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/consultoria-en-movilidad-trafico-y-seguridad-vial",
+      "destination": "/prl-itc",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/cesta",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/manipuladora-de-alimentos-y-alergias-alimentarias",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/categoria/1/cursos",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/nueva-programacion-de-cursos-para-el-otono-de-2023",
+      "destination": "/convocatorias",
+      "statusCode": 301
+    },
+    {
+      "source": "/anuncios",
+      "destination": "/convocatorias",
+      "statusCode": 301
+    },
+    {
+      "source": "/localizacion",
+      "destination": "/nuestros-centros",
+      "statusCode": 301
+    },
+    {
+      "source": "/formadores",
+      "destination": "/nuestros-centros",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/1/hga-formacion-quienes-somos",
+      "destination": "/nuestros-centros",
+      "statusCode": 301
+    },
+    {
+      "source": "/el-centro",
+      "destination": "/nuestros-centros",
+      "statusCode": 301
+    },
+    {
+      "source": "/preguntas-frecuentes-sobre-el-cap",
+      "destination": "/preguntas-frecuentes",
+      "statusCode": 301
+    },
+    {
+      "source": "/te-llamamos",
+      "destination": "/contacto",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/3/mas-informacion",
+      "destination": "/contacto",
+      "statusCode": 301
+    },
+    {
+      "source": "/avisolegal",
+      "destination": "/aviso-legal",
+      "statusCode": 301
+    },
+    {
+      "source": "/privacidad",
+      "destination": "/politica-de-privacidad",
+      "statusCode": 301
+    },
+    {
+      "source": "/lopd-rgpd",
+      "destination": "/politica-de-privacidad",
+      "statusCode": 301
+    },
+    {
+      "source": "/cookies",
+      "destination": "/politica-de-cookies",
+      "statusCode": 301
+    },
+    {
+      "source": "/inicio",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/categoria/19/blog-hga-formacion",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1508/ofertas-de-empleo-en-mina-aguas-tenidas",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/1502/aplicaciones-para-buscar-y-encontrar-trabajo",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hasta-donde-puedo-viajar-en-cada-fase-de-desescalada",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/las-itv-andaluzas-abiertas-desde-el-11-de-mayo",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/los-7-motivos-por-los-que-puedes-coger-el-coche-durante-el-confinamiento",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/que-hacer-con-tu-coche-durante-el-confinamiento",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/satelites-digitales-programa-de-formacion-para-personas-desempleadas",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/ya-esta-aqui-la-feria-del-jamon-de-aracena-2018",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/hga-formacion-en-fegar-2018",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/el-paisano-de-tve-en-almonaster-la-real",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/cursos-universitarios-online-gratis-en-mayo",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/doc",
+      "destination": "/",
+      "statusCode": 301
+    },
+    {
+      "source": "/se-precisa-:oferta",
+      "destination": "/transporte-profesional",
+      "statusCode": 301
+    },
+    {
+      "source": "/tienda/:resto*",
+      "destination": "/cursos",
+      "statusCode": 301
+    },
+    {
+      "source": "/page/:resto*",
+      "destination": "/nuestros-centros",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/:resto*",
+      "destination": "/",
+      "statusCode": 301
+    }
+  ],
+  "headers": [
+    {
+      "source": "/fuentes/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/img/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=2592000"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=()"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+        }
+      ]
+    }
+  ]
+}

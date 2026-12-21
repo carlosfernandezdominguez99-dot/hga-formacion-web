@@ -1,0 +1,40 @@
+{
+  "empresa": {
+    "razonSocial": "Conducción y Formación HGA S.L.U.",
+    "nif": "B21557939",
+    "instagram": "https://www.instagram.com/hgaformacion/",
+    "facebook": "https://www.facebook.com/hgaformacion/",
+    "linkedin": "https://www.linkedin.com/company/hga-formacion/"
+  },
+  "centros": [
+    {
+      "id": "aracena",
+      "nombre": "HGA Formación",
+      "localidad": "Aracena",
+      "comarca": "Sierra de Aracena",
+      "direccion": "Av. de Andalucía, 47",
+      "cp": "21200",
+      "telefono": "617762385",
+      "correo": "info@hgaformacion.es",
+      "horario": "",
+      "lat": 37.8910415,
+      "lon": -6.5575117,
+      "maps": "https://www.google.com/maps/search/?api=1&query=HGA%20Formaci%C3%B3n%2C%20Av.%20de%20Andaluc%C3%ADa%2047%2C%2021200%20Aracena"
+    },
+    {
+      "id": "calanas",
+      "nombre": "HGA Andévalo",
+      "localidad": "Calañas",
+      "comarca": "Andévalo",
+      "direccion": "Calle Don Rodrigo, 12",
+      "cp": "21300",
+      "telefono": "617340658",
+      "correo": "calanas@hgaformacion.es",
+      "horario": "",
+      "aviso": "Ya estamos abiertos",
+      "lat": 37.6533358,
+      "lon": -6.8815323,
+      "maps": "https://www.google.com/maps/search/?api=1&query=Calle%20Barrio%20Don%20Rodrigo%2012%2C%2021300%20Cala%C3%B1as%2C%20Huelva"
+    }
+  ]
+}
