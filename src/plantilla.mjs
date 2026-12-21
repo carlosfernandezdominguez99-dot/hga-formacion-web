@@ -24,7 +24,9 @@ export const img = (n, anchos, alt, w, h, sizes, extra = '') =>
 
 const MENU = [['/', 'Inicio'], ['/cursos', 'Cursos y precios'], ['/convocatorias', 'Convocatorias'], ['/nuestros-centros', 'Nuestros centros'], ['/preguntas-frecuentes', 'Preguntas frecuentes'], ['/contacto', 'Contacto']];
 const DENTRO = { '/autoescuela': '/cursos', '/transporte-profesional': '/cursos', '/formacion-agroganadera': '/cursos', '/prl-itc': '/cursos', '/autoescuela-aracena': '/nuestros-centros', '/autoescuela-calanas': '/nuestros-centros' };
-export const logoCentro = (c, alto, extra = '') => `<img src="/img/${c.id === 'aracena' ? 'hga-formacion' : 'hga-andevalo'}.svg" width="${Math.round(alto * (c.id === 'aracena' ? 2.313 : 2.39))}" height="${alto}" alt="${c.nombre}"${extra}>`;
+// Tamaño nativo de cada logo: a esta medida sus trazos caen en píxeles enteros y se ven nítidos
+const LOGO = { aracena: ['hga-formacion', 197, 85], calanas: ['hga-andevalo', 197, 83] };
+export const logoCentro = (c, extra = '', version = '', alt = c.nombre) => `<img class="logo" src="/img/${LOGO[c.id][0]}${version}.svg" width="${LOGO[c.id][1]}" height="${LOGO[c.id][2]}" alt="${alt}"${extra}>`;
 
 // Datos estructurados: una ficha por centro, colgando de la empresa
 const idC = (c) => `${DOMINIO}/#${c.id}`;
@@ -48,7 +50,7 @@ const schema = (p) => {
 
 export const cierre = `<section class="banda oscuro"><div class="caja"><div><h2>¿No sabes qué curso necesitas?</h2><p>Cuéntanos tu caso y te decimos exactamente qué te hace falta y cuándo es la próxima convocatoria.</p></div><div class="fila">${botonesWa('no sé qué curso necesito y quiero que me orientéis.', true)}</div></div></section>`;
 
-const pieCentro = (c) => `<div><a class="lc" href="${urlCentro(c)}">${logoCentro(c, 52, ' loading="lazy"')}</a><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
+const pieCentro = (c) => `<div><a class="lc" href="${urlCentro(c)}">${logoCentro(c, ' loading="lazy"')}</a><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
 
 export const documento = (p, css) => `<!doctype html>
 <html lang="es">
@@ -82,7 +84,7 @@ ${schema(p)}
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="cabecera"><div class="caja">
-<a class="marcas" href="/" aria-label="Grupo HGA, inicio"><img src="/img/grupo-hga.svg" width="77" height="60" alt="Grupo HGA"></a>
+<a class="marcas" href="/" aria-label="Grupo HGA, inicio"><img src="/img/grupo-hga.svg" width="86" height="67" alt="Grupo HGA"></a>
 <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="txt">Menú</span><i aria-hidden="true"></i></button>
 <nav id="menu" aria-label="Principal"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.url ? ' aria-current="page"' : u === DENTRO[p.url] ? ' aria-current="true"' : ''}>${t}</a></li>`).join('')}</ul></nav>
 <div class="directo" aria-label="WhatsApp directo" role="group">${centros.map((c) => `<a class="boton ${c.id}" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}${c.localidad}</a>`).join('')}</div>
@@ -93,7 +95,7 @@ ${p.sinCierre ? '' : cierre}
 </main>
 <footer class="pie"><div class="caja">
 <div class="cols">
-<div><img class="grupo" src="/img/grupo-hga.svg" width="98" height="76" alt="Grupo HGA" loading="lazy"><p>Autoescuela, transporte profesional, formación agroganadera y PRL-ITC en Aracena y Calañas.</p></div>
+<div><img class="grupo" src="/img/grupo-hga.svg" width="86" height="67" alt="Grupo HGA" loading="lazy"><p>Autoescuela, transporte profesional, formación agroganadera y PRL-ITC en Aracena y Calañas.</p></div>
 ${pieCentro(aracena)}
 ${pieCentro(calanas)}
 <div><h2>Cursos</h2><ul><li><a href="/autoescuela">Autoescuela</a></li><li><a href="/transporte-profesional">CAP y ADR</a></li><li><a href="/formacion-agroganadera">Agroganadera</a></li><li><a href="/prl-itc">PRL-ITC</a></li><li><a href="/convocatorias">Convocatorias</a></li></ul></div>

@@ -1,5 +1,6 @@
 // Genera la web en /public a partir de /datos y /src. Sin dependencias: node build.mjs
 import { readFileSync as leer, writeFileSync, mkdirSync, cpSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { paginas } from './src/paginas.mjs';
 import { documento, DOMINIO } from './src/plantilla.mjs';
 
@@ -9,7 +10,9 @@ cpSync('src/estatico', 'public', { recursive: true });
 cpSync('src/js/web.js', 'public/web.js');
 
 const css = leer('src/estilos.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
-for (const p of paginas) writeFileSync(`public/${p.archivo}.html`, documento(p, css).replace(/(\d) (kg|kW|cc|CV|€|%|horas|puntos|cuotas)/g, '$1\u00a0$2').replace(/(<h[123][^>]*>[^<]*)PRL-ITC/g, '$1<span class="nowrap">PRL-ITC</span>'));
+// Los navegadores guardan las imágenes un mes: la huella hace que un logo o mapa cambiado se vea al momento
+const huella = (_, f) => `src="/img/${f}.svg?v=${createHash('md5').update(leer(`src/estatico/img/${f}.svg`)).digest('hex').slice(0, 8)}"`;
+for (const p of paginas) writeFileSync(`public/${p.archivo}.html`, documento(p, css).replace(/src="\/img\/([\w-]+)\.svg"/g, huella).replace(/(\d) (kg|kW|cc|CV|€|%|horas|puntos|cuotas)/g, '$1\u00a0$2').replace(/(<h[123][^>]*>[^<]*)PRL-ITC/g, '$1<span class="nowrap">PRL-ITC</span>'));
 
 const indexables = paginas.filter((p) => !p.noindex);
 writeFileSync('public/sitemap.xml',
