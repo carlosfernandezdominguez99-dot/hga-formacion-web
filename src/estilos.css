@@ -180,8 +180,31 @@ a{color:inherit}
 
 /* Cabecera de cada centro */
 .otro a{padding:8px 0;text-underline-offset:4px}
-.con-ficha{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
-@media(max-width:900px){.con-ficha{grid-template-columns:minmax(0,1fr)}}
+.comarca{--tono:var(--turquesa);position:relative;overflow:hidden;isolation:isolate}
+.comarca.de-calanas{--tono:var(--oro)}
+.comarca>img{position:absolute;z-index:-2;top:-70px;right:max(-210px,calc(50% - 980px));width:1420px;height:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.comarca::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--negro) calc(50% - 215px),transparent calc(50% + 10px)),linear-gradient(0deg,var(--negro) 150px,transparent 270px),linear-gradient(180deg,var(--negro),transparent 90px)}
+.comarca .caja{display:flex;flex-direction:column;align-items:flex-start;min-height:700px;padding:28px 0 34px}
+.comarca .migas{color:#C5DCDF;margin:0 0 24px}
+.comarca .logo{margin-top:auto}
+.comarca h1{margin-top:22px;font-size:clamp(3.2rem,1.6rem + 5vw,5.75rem);line-height:.98;letter-spacing:-.04em}
+.comarca h1 small{display:block;margin-bottom:8px;font:italic 600 clamp(1.15rem,.9rem + .8vw,1.5rem)/1.3 var(--cursiva);letter-spacing:0;color:var(--tono)}
+.comarca .sub{max-width:40ch;color:#C5DCDF}
+.comarca .fila{margin-bottom:34px}
+.comarca dl{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 32px;width:100%;margin-top:auto;padding-top:20px;border-top:1px solid #38545A}
+.comarca dt{font:italic 600 .98rem/1.3 var(--cursiva);color:var(--tono)}
+.comarca dd{margin-top:4px}
+.comarca dd a{display:inline-block;padding:3px 0;text-underline-offset:4px;overflow-wrap:anywhere}
+.comarca .osm{background:none;color:#A9CBD0;bottom:4px}
+@media(min-width:901px) and (max-width:1240px){.comarca>img{right:-330px}}
+@media(max-width:900px){
+  .comarca>img{width:980px;top:-60px;right:auto;left:calc(50% - 490px);-webkit-mask-image:none;mask-image:none}
+  .comarca::before{background:linear-gradient(180deg,rgb(11 22 24/.75),transparent 90px,transparent 290px,var(--negro) 420px)}
+  .comarca .caja{min-height:0;padding:14px 0 36px}
+  .comarca .logo{margin-top:330px}
+  .comarca dl{grid-template-columns:minmax(0,1fr);margin-top:0}
+}
+@media(max-width:480px){.comarca .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.comarca .boton{padding-inline:8px}}
 .head+.mapa-c{height:clamp(320px,32vw,420px)}
 
 /* Páginas interiores */
