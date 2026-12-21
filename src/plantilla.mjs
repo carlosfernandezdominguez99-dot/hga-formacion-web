@@ -22,7 +22,7 @@ export const botonesWa = (texto, largo = false) => centros.map((c) =>
 export const img = (n, anchos, alt, w, h, sizes, extra = '') =>
   `<img src="/img/${n}-${anchos[0]}.webp" srcset="${anchos.map((a) => `/img/${n}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${extra || 'loading="lazy" decoding="async"'}>`;
 
-const MENU = [['/autoescuela', 'Autoescuela'], ['/transporte-profesional', 'Transporte'], ['/formacion-agroganadera', 'Agroganadera'], ['/prl-itc', 'PRL-ITC'], ['/cursos', 'Precios'], ['/convocatorias', 'Convocatorias'], ['/nuestros-centros', 'Nuestros centros'], ['/contacto', 'Contacto']];
+const MENU = [['/autoescuela', 'Autoescuela'], ['/transporte-profesional', 'Transporte'], ['/formacion-agroganadera', 'Agroganadera'], ['/prl-itc', 'PRL-ITC'], ['/cursos', 'Precios'], ['/nuestros-centros', 'Centros'], ['/contacto', 'Contacto']];
 
 // Datos estructurados: una ficha por centro, colgando de la empresa
 const idC = (c) => `${DOMINIO}/#${c.id}`;
@@ -44,7 +44,7 @@ const schema = (p) => {
   return g.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>` : '';
 };
 
-export const cierre = `<section class="cierre suave"><div class="caja"><div><h2>¿No sabes qué curso necesitas?</h2><p>Cuéntanos tu caso por WhatsApp y te decimos qué te hace falta, cuánto cuesta y cuándo empieza.</p></div><div class="fila">${botonesWa('necesito ayuda para elegir curso.', true)}</div></div></section>`;
+export const cierre = `<section class="cierre"><div class="caja"><h2>¿Hablamos? Escríbenos por WhatsApp</h2><div class="llamadas">${centros.map((c) => `<a class="llamada ${c.id}" href="${wa(c)}" target="_blank" rel="noopener"><span class="s">${c.nombre}, ${c.localidad}</span><span class="t">${tel(c.telefono)}</span><i aria-hidden="true">${iWa}</i></a>`).join('')}</div></div></section>`;
 
 const pieCentro = (c, k) => `<div><h2 class="${k}">${c.nombre}, ${c.localidad}</h2><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="${wa(c)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
 
@@ -67,7 +67,7 @@ ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="HGA Formación en Aracena y HGA Andévalo en Calañas">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#1D1A20">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -86,13 +86,15 @@ ${schema(p)}
 </div></header>
 <main id="contenido">
 ${p.cuerpo}
+${p.sinCierre ? '' : cierre}
 </main>
 <footer class="pie oscuro"><div class="caja">
 <div class="cols">
-<div><img class="grupo" src="/img/grupo-hga-blanco.svg" width="118" height="92" alt="Grupo HGA" loading="lazy"></div>
+<div><img class="grupo" src="/img/grupo-hga-blanco.svg" width="133" height="104" alt="Grupo HGA" loading="lazy"></div>
 ${pieCentro(aracena, 'a')}
 ${pieCentro(calanas, 'c')}
-<div><h2>Más información</h2><ul><li><a href="/cursos">Cursos y precios</a></li><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/contacto">Contacto</a></li><li><a href="${empresa.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${empresa.facebook}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${empresa.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
+<div><h2>Más información</h2><ul><li><a href="/convocatorias">Convocatorias</a></li><li><a href="/cursos">Cursos y precios</a></li><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
+<div><h2>Síguenos</h2><ul><li><a href="${empresa.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${empresa.facebook}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${empresa.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 </div>
 <div class="base"><span>${empresa.razonSocial} · NIF\u00a0${empresa.nif}</span><a href="/aviso-legal">Aviso legal</a><a href="/politica-de-privacidad">Política de privacidad</a><a href="/politica-de-cookies">Política de cookies</a></div>
 </div></footer>

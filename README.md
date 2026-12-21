@@ -41,6 +41,7 @@ En `datos/centros.json`, rellenar `"horario"`. Por ejemplo: `"Lunes a viernes, d
 
 - `src/paginas.mjs`: textos de cada página. `src/legales.mjs`: páginas legales. `src/plantilla.mjs`: cabecera, pie y datos para Google.
 - `src/estilos.css`: diseño, con los colores del kit de marca al principio.
+- `src/vehiculos.mjs`: los vehículos dibujados del selector de carnés.
 - `src/estatico/`: logos, fotos, mapas y tipografías.
 - `vercel.json`: redirecciones 301 desde la web antigua y cabeceras de seguridad.
 
@@ -54,4 +55,4 @@ Para verla en el ordenador: `node build.mjs` genera la carpeta `public/`.
 
 ## Tipografías y licencias
 
-El kit pide Gadugi y Lucida Sans, que son de pago para uso web. La web usa las del equipo si las tiene instaladas (Windows) y, si no, Selawik (de Microsoft, gemela de Gadugi) y Figtree cursiva (incluida en el kit), ambas con licencia libre OFL. Mapas: © OpenStreetMap (ODbL). Fotos de conductoras: Unsplash, uso comercial permitido.
+El kit pide Gadugi y Lucida Sans, que son de pago para uso web. La web usa las del equipo si las tiene instaladas (Windows) y, si no, Selawik (de Microsoft, gemela de Gadugi) y Figtree cursiva (incluida en el kit), ambas con licencia libre OFL. Mapas: © OpenStreetMap (ODbL). Fotos de trabajadoras: Unsplash (uso comercial permitido), salvo la del camión de mina, que es la de la campaña de Calañas.
