@@ -77,6 +77,9 @@ a{color:inherit}
 @media(max-width:1180px){
   .menu-boton{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 16px;background:var(--niebla);border:0;border-radius:8px;font:700 1rem var(--texto);color:var(--negro);cursor:pointer;order:3}
   .menu-boton i{width:18px;height:9px;border-block:2.5px solid var(--negro)}
+  .menu-boton[aria-expanded=true] i{position:relative;height:18px;border:0}
+  .menu-boton[aria-expanded=true] i::before,.menu-boton[aria-expanded=true] i::after{content:"";position:absolute;inset:8px 0 auto;height:2.5px;background:var(--negro);transform:rotate(45deg)}
+  .menu-boton[aria-expanded=true] i::after{transform:rotate(-45deg)}
   .directo{margin-left:auto}
   .cabecera .caja{min-height:88px}
   #menu{display:none;position:absolute;inset:100% 0 auto;background:#fff;border-bottom:1px solid var(--linea);max-height:calc(100dvh - 79px);overflow:auto;box-shadow:0 24px 32px -20px rgb(11 22 24/.35)}
@@ -109,8 +112,9 @@ a{color:inherit}
   .hero>picture img{object-position:50% 45%}
   .hero::before{inset:0 0 auto;height:calc(min(60vw,420px) + 1px);z-index:1;background:linear-gradient(180deg,transparent 55%,var(--negro))}
   .hero .caja{position:relative;z-index:2;padding-top:14px}
-  .ruta{grid-template-columns:1fr 1fr;gap:18px 0}
-  .ruta::before{display:none}
+  .ruta{grid-template-columns:1fr 1fr;gap:14px 18px}
+  .ruta::before,.ruta a::before{display:none}
+  .ruta a{padding:12px 0 4px;border-top:1px solid #38545A}
 }
 @media(max-width:480px){.hero .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px}.hero .fila .boton{padding-inline:8px}.hero .fila .boton:first-child:nth-last-child(3){grid-column:1/-1}.hero .boton{font-size:.98rem}}
 
@@ -182,7 +186,7 @@ a{color:inherit}
 .otro a{padding:8px 0;text-underline-offset:4px}
 .comarca{--tono:var(--turquesa);position:relative;overflow:hidden;isolation:isolate}
 .comarca.de-calanas{--tono:var(--oro)}
-.comarca>img{position:absolute;z-index:-2;top:-70px;right:max(-210px,calc(50% - 980px));width:1420px;height:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.comarca picture img{position:absolute;z-index:-2;top:-70px;right:max(-210px,calc(50% - 980px));width:1420px;height:auto;max-width:none;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
 .comarca::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--negro) calc(50% - 215px),transparent calc(50% + 10px)),linear-gradient(0deg,var(--negro) 150px,transparent 270px),linear-gradient(180deg,var(--negro),transparent 90px)}
 .comarca .caja{display:flex;flex-direction:column;align-items:flex-start;min-height:700px;padding:28px 0 34px}
 .comarca .migas{color:#C5DCDF;margin:0 0 24px}
@@ -196,13 +200,18 @@ a{color:inherit}
 .comarca dd{margin-top:4px}
 .comarca dd a{display:inline-block;padding:3px 0;text-underline-offset:4px;overflow-wrap:anywhere}
 .comarca .osm{background:none;color:#A9CBD0;bottom:4px}
-@media(min-width:901px) and (max-width:1240px){.comarca>img{right:-330px}}
+@media(min-width:901px) and (max-width:1240px){.comarca picture img{right:-330px}}
 @media(max-width:900px){
-  .comarca>img{width:980px;top:-60px;right:auto;left:calc(50% - 490px);-webkit-mask-image:none;mask-image:none}
-  .comarca::before{background:linear-gradient(180deg,rgb(11 22 24/.75),transparent 90px,transparent 290px,var(--negro) 420px)}
-  .comarca .caja{min-height:0;padding:14px 0 36px}
-  .comarca .logo{margin-top:330px}
-  .comarca dl{grid-template-columns:minmax(0,1fr);margin-top:0}
+  .comarca picture img{position:relative;z-index:0;top:auto;right:auto;width:100%;height:min(56vw,400px);object-fit:cover;object-position:50% 60%;-webkit-mask-image:none;mask-image:none}
+  .comarca::before{z-index:1;inset:0 0 auto;height:calc(min(56vw,400px) + 1px);background:linear-gradient(180deg,rgb(11 22 24/.85),transparent 64px),linear-gradient(0deg,var(--negro),transparent 34%)}
+  .comarca .caja{min-height:0;padding:10px 0 36px}
+  .comarca .migas{position:absolute;z-index:2;top:8px;margin:0}
+  .comarca .logo{margin-top:0}
+  .comarca h1{margin-top:12px;font-size:clamp(3rem,2.4rem + 3vw,4rem)}
+  .comarca h1 small{margin-bottom:4px}
+  .comarca .fila{order:1;margin:20px 0 0}
+  .comarca .sub{order:2;margin:18px 0 26px;max-width:56ch}
+  .comarca dl{order:3;grid-template-columns:minmax(0,1fr);margin-top:0}
 }
 @media(max-width:480px){.comarca .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}.comarca .boton{padding-inline:8px}}
 .head+.mapa-c{height:clamp(320px,32vw,420px)}
@@ -305,6 +314,18 @@ a{color:inherit}
 .pie .base span{padding:4px 0}
 @media(max-width:1060px){.pie .cols{grid-template-columns:1fr 1fr}.pie .cols>:first-child{grid-column:1/-1}}
 @media(max-width:520px){.pie .cols>:nth-child(2),.pie .cols>:nth-child(3){grid-column:1/-1}.pie .cols{gap:28px 20px}}
+
+/* Ajustes de móvil */
+.legal a[href^="tel:"]{white-space:nowrap}
+@media(max-width:480px){
+  .mapa-c .osm{top:0;bottom:auto}
+  .banda .fila{width:100%}
+  .banda .boton,.grid-2.ancha .fila>.aracena,.grid-2.ancha .fila>.calanas{flex:1 1 100%}
+  .curso .fila,.convo .fila{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%}
+  .convo>:last-child{justify-self:stretch}
+  .tabla li a,.curso,.preguntas summary{padding-inline:0}
+  .preguntas details p{padding-left:0}
+}
 
 /* Barra fija de WhatsApp en móvil */
 .barra{display:none}
