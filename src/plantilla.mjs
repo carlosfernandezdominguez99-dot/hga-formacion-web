@@ -22,7 +22,8 @@ export const botonesWa = (texto, largo = false) => centros.map((c) =>
 export const img = (n, anchos, alt, w, h, sizes, extra = '') =>
   `<img src="/img/${n}-${anchos[0]}.webp" srcset="${anchos.map((a) => `/img/${n}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${extra || 'loading="lazy" decoding="async"'}>`;
 
-const MENU = [['/autoescuela', 'Autoescuela'], ['/transporte-profesional', 'CAP y ADR'], ['/formacion-agroganadera', 'Agroganadera'], ['/prl-itc', 'PRL-ITC'], ['/cursos', 'Precios'], ['/contacto', 'Contacto']];
+const MENU = [['/', 'Inicio'], ['/cursos', 'Cursos y precios'], ['/convocatorias', 'Convocatorias'], ['/nuestros-centros', 'Nuestros centros'], ['/preguntas-frecuentes', 'Preguntas frecuentes'], ['/contacto', 'Contacto']];
+const DENTRO = { '/autoescuela': '/cursos', '/transporte-profesional': '/cursos', '/formacion-agroganadera': '/cursos', '/prl-itc': '/cursos', '/autoescuela-aracena': '/nuestros-centros', '/autoescuela-calanas': '/nuestros-centros' };
 export const logoCentro = (c, alto, extra = '') => `<img src="/img/${c.id === 'aracena' ? 'hga-formacion' : 'hga-andevalo'}.svg" width="${Math.round(alto * (c.id === 'aracena' ? 2.313 : 2.39))}" height="${alto}" alt="${c.nombre}"${extra}>`;
 
 // Datos estructurados: una ficha por centro, colgando de la empresa
@@ -45,11 +46,9 @@ const schema = (p) => {
   return g.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>` : '';
 };
 
-export const tarjetaCentro = (c) => `<article class="tc fondo-${c.id}"><a class="placa" href="${urlCentro(c)}">${logoCentro(c, 84)}</a><div class="tc-d"><h3>${c.localidad}</h3><p>${c.direccion}. <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a></p></div><div class="tc-b"><a class="boton" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}WhatsApp</a><a class="boton hueco" href="tel:+34${c.telefono}">${iTel}${tel(c.telefono)}</a></div></article>`;
-export const contactoCentros = (h) => `<div class="contactos"><h2>${h}</h2><div class="tcs">${centros.map(tarjetaCentro).join('')}</div></div>`;
-export const cierre = `<section class="cierre"><div class="caja">${contactoCentros('Pregúntanos sin compromiso')}</div></section>`;
+export const cierre = `<section class="banda oscuro"><div class="caja"><div><h2>¿No sabes qué curso necesitas?</h2><p>Cuéntanos tu caso y te decimos exactamente qué te hace falta y cuándo es la próxima convocatoria.</p></div><div class="fila">${botonesWa('no sé qué curso necesito y quiero que me orientéis.', true)}</div></div></section>`;
 
-const pieCentro = (c, k) => `<div><h2><a href="${urlCentro(c)}" aria-label="${c.nombre}, ${c.localidad}"><img class="lc" src="/img/${k}.svg" width="132" height="56" alt="" loading="lazy"></a></h2><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="${wa(c)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
+const pieCentro = (c) => `<div><a class="lc" href="${urlCentro(c)}">${logoCentro(c, 52, ' loading="lazy"')}</a><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
 
 export const documento = (p, css) => `<!doctype html>
 <html lang="es">
@@ -85,19 +84,19 @@ ${schema(p)}
 <header class="cabecera"><div class="caja">
 <a class="marcas" href="/" aria-label="Grupo HGA, inicio"><img src="/img/grupo-hga.svg" width="77" height="60" alt="Grupo HGA"></a>
 <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="txt">Menú</span><i aria-hidden="true"></i></button>
-<nav id="menu" aria-label="Principal"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.url ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<nav id="menu" aria-label="Principal"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.url ? ' aria-current="page"' : u === DENTRO[p.url] ? ' aria-current="true"' : ''}>${t}</a></li>`).join('')}</ul></nav>
 <div class="directo" aria-label="WhatsApp directo" role="group">${centros.map((c) => `<a class="boton ${c.id}" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}${c.localidad}</a>`).join('')}</div>
 </div></header>
 <main id="contenido">
 ${p.cuerpo}
 ${p.sinCierre ? '' : cierre}
 </main>
-<footer class="pie oscuro"><div class="caja">
+<footer class="pie"><div class="caja">
 <div class="cols">
-<div><img class="grupo" src="/img/grupo-hga-blanco.svg" width="133" height="104" alt="Grupo HGA" loading="lazy"></div>
-${pieCentro(aracena, 'hga-formacion-negativo')}
-${pieCentro(calanas, 'hga-andevalo-negativo')}
-<div><h2>Más información</h2><ul><li><a href="/convocatorias">Convocatorias</a></li><li><a href="/cursos">Cursos y precios</a></li><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
+<div><img class="grupo" src="/img/grupo-hga.svg" width="98" height="76" alt="Grupo HGA" loading="lazy"><p>Autoescuela, transporte profesional, formación agroganadera y PRL-ITC en Aracena y Calañas.</p></div>
+${pieCentro(aracena)}
+${pieCentro(calanas)}
+<div><h2>Cursos</h2><ul><li><a href="/autoescuela">Autoescuela</a></li><li><a href="/transporte-profesional">CAP y ADR</a></li><li><a href="/formacion-agroganadera">Agroganadera</a></li><li><a href="/prl-itc">PRL-ITC</a></li><li><a href="/convocatorias">Convocatorias</a></li></ul></div>
 <div><h2>Síguenos</h2><ul><li><a href="${empresa.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${empresa.facebook}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${empresa.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 </div>
 <div class="base"><span>${empresa.razonSocial} · NIF\u00a0${empresa.nif}</span><a href="/aviso-legal">Aviso legal</a><a href="/politica-de-privacidad">Política de privacidad</a><a href="/politica-de-cookies">Política de cookies</a></div>

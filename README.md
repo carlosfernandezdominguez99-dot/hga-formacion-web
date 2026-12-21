@@ -41,7 +41,7 @@ En `datos/centros.json`, rellenar `"horario"`. Por ejemplo: `"Lunes a viernes, d
 
 - `src/paginas.mjs`: textos de cada página. `src/legales.mjs`: páginas legales. `src/plantilla.mjs`: cabecera, pie y datos para Google.
 - `src/estilos.css`: diseño, con los colores del kit de marca al principio.
-- `src/vehiculos.mjs`: los vehículos dibujados del selector de carnés.
+- `src/estatico/img/cabecera-*`: la foto del coche de la portada (la versión `movil` es un recorte).
 - `src/estatico/`: logos, fotos, mapas y tipografías.
 - `vercel.json`: redirecciones 301 desde la web antigua y cabeceras de seguridad.
 
