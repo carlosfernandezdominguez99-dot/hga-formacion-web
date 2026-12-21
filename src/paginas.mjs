@@ -53,7 +53,9 @@ const dato = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
 const tarjetaCentro = (c, { completa = false, enlace = true, h = 'h3' } = {}) => `<article class="info oscuro de-${c.id}"><${h}>${logoCentro(c, '', '-negativo', `${c.nombre}, ${c.localidad}`)}</${h}>${c.aviso ? `<p class="aviso">${c.aviso}</p>` : ''}
 <dl>${dato('Dónde estamos', `${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a>`)}${completa ? dato('Correo', `<a href="mailto:${c.correo}">${c.correo}</a>`) + dato('Horario', horario(c)) : ''}</dl>
 ${llamadaCentro(c)}${enlace ? `<p class="ver"><a href="${urlCentro(c)}">Conocer el centro de ${c.localidad}</a></p>` : ''}</article>`;
-const centro = (c, enlace = true) => `<div class="centro" id="${c.id}">${tarjetaCentro(c, { completa: true, enlace, h: 'h2' })}${mapa(c)}</div>`;
+const centro = (c) => `<div class="centro" id="${c.id}">${tarjetaCentro(c, { completa: true, h: 'h2' })}${mapa(c)}</div>`;
+const cabeceraCentro = (c, texto) => `<section class="interior suave"><div class="caja con-ficha"><div><p class="migas"><a href="/">Inicio</a> / <a href="/nuestros-centros">Nuestros centros</a> / ${c.localidad}</p><h1>Autoescuela en ${c.localidad}</h1><p class="sub">${texto}</p></div>${tarjetaCentro(c, { completa: true, enlace: false, h: 'h2' })}</div></section>`;
+const llegar = (c, otro) => `<div class="head"><h2>Cómo llegar</h2><p>${c.direccion}, ${c.localidad}.</p></div>${mapa(c)}<p class="otro">¿Te queda más cerca ${otro.localidad}? <a href="${urlCentro(otro)}">Ver el centro de ${otro.localidad}</a></p>`;
 
 const faqs = [
   ['¿Qué se imparte en cada centro?', 'Lo mismo en los dos: autoescuela, transporte profesional, formación agroganadera y PRL-ITC. En Calañas damos prioridad al transporte: CAP, ADR, camión, tráiler y autobús.'],
@@ -76,9 +78,8 @@ const CABINA = img('conductora-cabina', [480, 900], 'Conductora sonriendo al vol
 const CASCO = img('casco', [640, 1200], 'Trabajadora con casco, gafas y ropa de alta visibilidad', 1200, 800, '(max-width: 900px) 100vw, 540px', 'fetchpriority="high"');
 const GRUPOS = [['coche', 'Coche', ['B']], ['moto', 'Moto', ['A1', 'A2', 'A']], ['remolque', 'Remolque', ['B96', 'B+E']], ['camion', 'Camión, tráiler y autobús', ['C', 'C+E', 'D']]];
 
-const MINA = () => img('mina', [640, 1100], 'Trabajadora con casco y chaleco delante de un camión de mina', 1100, 1100, '(max-width: 900px) 100vw, 60vw', 'fetchpriority="high"');
 const COCHE = '<picture><source media="(max-width: 900px)" srcset="/img/cabecera-movil-520.webp 520w, /img/cabecera-movil-900.webp 900w" sizes="100vw"><img src="/img/cabecera-1200.webp" srcset="/img/cabecera-1200.webp 1200w, /img/cabecera-1976.webp 1976w" sizes="130vw" width="1976" height="796" alt="Coche de la autoescuela HGA" fetchpriority="high"></picture>';
-const hero = ({ foto, etiqueta, h1, texto, ctas, extra = '', clase = '', migas = '' }) => `<section class="hero oscuro ${clase}">${foto}<div class="caja">${migas}${etiqueta}<h1>${h1}</h1><p class="sub">${texto}</p>${ctas}${extra}</div></section>`;
+const hero = ({ foto, etiqueta, h1, texto, ctas, extra = '' }) => `<section class="hero oscuro">${foto}<div class="caja">${etiqueta}<h1>${h1}</h1><p class="sub">${texto}</p>${ctas}${extra}</div></section>`;
 
 const RUTA = [['/autoescuela', 'Autoescuela', 'Coche, moto, camión y autobús'], ['/transporte-profesional', 'Transporte profesional', 'CAP y ADR'], ['/formacion-agroganadera', 'Agroganadera', 'Bienestar animal y aplicadores'], ['/prl-itc', 'PRL-ITC', 'Prevención de riesgos']];
 
@@ -167,9 +168,9 @@ const pagAracena = {
   titulo: 'Autoescuela en Aracena: carnés, CAP y ADR | HGA Formación',
   descripcion: 'Autoescuela en Aracena, Av. de Andalucía, 47: coche, moto, camión, autobús, CAP, ADR y formación agroganadera. WhatsApp 617 76 23 85.',
   sinCierre: true,
-  cuerpo: hero({ foto: COCHE, migas: '<p class="migas"><a href="/">Inicio</a> / <a href="/nuestros-centros">Nuestros centros</a> / Aracena</p>', etiqueta: logoCentro(aracena, '', '-negativo'), h1: 'Tu autoescuela en <em>Aracena</em>', texto: 'Formamos a conductores y profesionales de toda la Sierra de Aracena y Picos de Aroche, sin que tengan que bajar a Huelva o a Sevilla.', ctas: llamadaCentro(aracena) })
+  cuerpo: cabeceraCentro(aracena, 'Formamos a conductores y profesionales de toda la Sierra de Aracena y Picos de Aroche, sin que tengan que bajar a Huelva o a Sevilla.')
     + `<section class="seccion"><div class="caja"><div class="head"><p class="label">Formación</p><h2>Qué puedes sacarte en Aracena</h2></div>${areas}</div></section>
-<section class="seccion suave"><div class="caja">${centro(aracena, false)}<p class="otro">¿Te queda más cerca Calañas? <a href="/autoescuela-calanas">${logoCentro(calanas, ' loading="lazy"')}</a></p></div></section>`,
+<section class="seccion suave"><div class="caja">${llegar(aracena, calanas)}</div></section>`,
 };
 
 const pagCalanas = {
@@ -177,10 +178,10 @@ const pagCalanas = {
   titulo: 'Autoescuela en Calañas: camión, CAP y ADR | HGA Andévalo',
   descripcion: 'Autoescuela en Calañas, Calle Don Rodrigo, 12: camión, tráiler, autobús, CAP, ADR, coche y moto. Ya estamos abiertos. WhatsApp 617 34 06 58.',
   sinCierre: true,
-  cuerpo: hero({ clase: 'calanas', foto: MINA(), migas: '<p class="migas"><a href="/">Inicio</a> / <a href="/nuestros-centros">Nuestros centros</a> / Calañas</p>', etiqueta: logoCentro(calanas, '', '-negativo'), h1: 'Tu autoescuela en <em class="oro">Calañas</em>', texto: 'HGA Andévalo nace de la unión de la autoescuela Carbajo Gento con HGA: el trato de siempre en el pueblo y toda la formación de HGA. Ya estamos abiertos.', ctas: llamadaCentro(calanas) })
+  cuerpo: cabeceraCentro(calanas, 'La autoescuela Carbajo Gento ahora es HGA Andévalo: el trato de siempre en el pueblo y toda la formación de HGA.')
     + `<section class="seccion"><div class="caja"><div class="head"><p class="label">Formación</p><h2>Qué puedes sacarte en Calañas</h2><p>Todo lo que se imparte en Aracena, con prioridad para el transporte profesional.</p></div>${areas}</div></section>
 <section class="seccion suave"><div class="caja grid-2 ancha"><div><p class="label">Transporte profesional</p><h2>¿Quieres trabajar con un camión en la mina?</h2><p class="sub">Prepara el teórico del permiso C en un curso intensivo de 5 días en Calañas, con examen en Aracena. Y sigue con el CAP y el ADR en el mismo centro.</p><div class="fila"><a class="boton" href="/transporte-profesional">Ver CAP y ADR</a><a class="boton linea" href="/autoescuela#camion">Ver carnés de camión</a></div></div><ol class="razones"><li><h3><a href="/autoescuela#permiso-c">Permiso C</a></h3><p>El camión rígido. Es el primer paso.</p></li><li><h3><a href="/autoescuela#permiso-c-e">Permiso C+E</a></h3><p>El tráiler. Se saca después del C.</p></li><li><h3><a href="/transporte-profesional#cap-inicial">CAP inicial</a></h3><p>Si vas a transportar mercancías como profesión.</p></li><li><h3><a href="/transporte-profesional#adr">ADR</a></h3><p>Para llevar combustible, gases o productos químicos.</p></li></ol></div></section>
-<section class="seccion"><div class="caja">${centro(calanas, false)}<p class="otro">¿Te queda más cerca Aracena? <a href="/autoescuela-aracena">${logoCentro(aracena, ' loading="lazy"')}</a></p></div></section>`,
+<section class="seccion"><div class="caja">${llegar(calanas, aracena)}</div></section>`,
 };
 
 const preguntas = {
