@@ -22,7 +22,8 @@ export const botonesWa = (texto, largo = false) => centros.map((c) =>
 export const img = (n, anchos, alt, w, h, sizes, extra = '') =>
   `<img src="/img/${n}-${anchos[0]}.webp" srcset="${anchos.map((a) => `/img/${n}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${extra || 'loading="lazy" decoding="async"'}>`;
 
-const MENU = [['/autoescuela', 'Autoescuela'], ['/transporte-profesional', 'Transporte'], ['/formacion-agroganadera', 'Agroganadera'], ['/prl-itc', 'PRL-ITC'], ['/cursos', 'Precios'], ['/nuestros-centros', 'Centros'], ['/contacto', 'Contacto']];
+const MENU = [['/autoescuela', 'Autoescuela'], ['/transporte-profesional', 'CAP y ADR'], ['/formacion-agroganadera', 'Agroganadera'], ['/prl-itc', 'PRL-ITC'], ['/cursos', 'Precios'], ['/contacto', 'Contacto']];
+export const logoCentro = (c, alto, extra = '') => `<img src="/img/${c.id === 'aracena' ? 'hga-formacion' : 'hga-andevalo'}.svg" width="${Math.round(alto * (c.id === 'aracena' ? 2.313 : 2.39))}" height="${alto}" alt="${c.nombre}"${extra}>`;
 
 // Datos estructurados: una ficha por centro, colgando de la empresa
 const idC = (c) => `${DOMINIO}/#${c.id}`;
@@ -44,9 +45,11 @@ const schema = (p) => {
   return g.length ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': g }).replace(/</g, '\\u003c')}</script>` : '';
 };
 
-export const cierre = `<section class="cierre"><div class="caja"><h2>¿Hablamos? Escríbenos por WhatsApp</h2><div class="llamadas">${centros.map((c) => `<a class="llamada ${c.id}" href="${wa(c)}" target="_blank" rel="noopener"><span class="s">${c.nombre}, ${c.localidad}</span><span class="t">${tel(c.telefono)}</span><i aria-hidden="true">${iWa}</i></a>`).join('')}</div></div></section>`;
+export const tarjetaCentro = (c) => `<article class="tc fondo-${c.id}"><a class="placa" href="${urlCentro(c)}">${logoCentro(c, 84)}</a><div class="tc-d"><h3>${c.localidad}</h3><p>${c.direccion}. <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a></p></div><div class="tc-b"><a class="boton" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}WhatsApp</a><a class="boton hueco" href="tel:+34${c.telefono}">${iTel}${tel(c.telefono)}</a></div></article>`;
+export const contactoCentros = (h) => `<div class="contactos"><h2>${h}</h2><div class="tcs">${centros.map(tarjetaCentro).join('')}</div></div>`;
+export const cierre = `<section class="cierre"><div class="caja">${contactoCentros('Pregúntanos sin compromiso')}</div></section>`;
 
-const pieCentro = (c, k) => `<div><h2 class="${k}">${c.nombre}, ${c.localidad}</h2><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="${wa(c)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
+const pieCentro = (c, k) => `<div><h2><a href="${urlCentro(c)}" aria-label="${c.nombre}, ${c.localidad}"><img class="lc" src="/img/${k}.svg" width="132" height="56" alt="" loading="lazy"></a></h2><address>${c.direccion}<br>${c.cp} ${c.localidad} (Huelva)<br><a href="tel:+34${c.telefono}">${tel(c.telefono)}</a><br><a href="${wa(c)}" target="_blank" rel="noopener">WhatsApp</a> · <a href="${c.maps}" target="_blank" rel="noopener">Cómo llegar</a><br><a href="mailto:${c.correo}">${c.correo}</a></address></div>`;
 
 export const documento = (p, css) => `<!doctype html>
 <html lang="es">
@@ -58,14 +61,14 @@ export const documento = (p, css) => `<!doctype html>
 ${p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${DOMINIO}${p.url}">`}
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
-<meta property="og:site_name" content="HGA Formación y HGA Andévalo">
+<meta property="og:site_name" content="Grupo HGA">
 <meta property="og:title" content="${esc(p.titulo)}">
 <meta property="og:description" content="${esc(p.descripcion)}">
 <meta property="og:url" content="${DOMINIO}${p.url}">
 <meta property="og:image" content="${ORIGEN}/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="HGA Formación en Aracena y HGA Andévalo en Calañas">
+<meta property="og:image:alt" content="Grupo HGA: autoescuela y formación en Aracena y Calañas">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -80,9 +83,10 @@ ${schema(p)}
 <body>
 <a class="saltar" href="#contenido">Ir al contenido</a>
 <header class="cabecera"><div class="caja">
-<a class="marcas" href="/" aria-label="HGA Formación y HGA Andévalo, inicio"><img src="/img/hga-formacion.svg" width="93" height="40" alt="HGA Formación"><img src="/img/hga-andevalo.svg" width="96" height="40" alt="HGA Andévalo"></a>
+<a class="marcas" href="/" aria-label="Grupo HGA, inicio"><img src="/img/grupo-hga.svg" width="77" height="60" alt="Grupo HGA"></a>
 <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu"><span class="txt">Menú</span><i aria-hidden="true"></i></button>
 <nav id="menu" aria-label="Principal"><ul>${MENU.map(([u, t]) => `<li><a href="${u}"${u === p.url ? ' aria-current="page"' : ''}>${t}</a></li>`).join('')}</ul></nav>
+<div class="directo" aria-label="WhatsApp directo" role="group">${centros.map((c) => `<a class="boton ${c.id}" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}${c.localidad}</a>`).join('')}</div>
 </div></header>
 <main id="contenido">
 ${p.cuerpo}
@@ -91,14 +95,14 @@ ${p.sinCierre ? '' : cierre}
 <footer class="pie oscuro"><div class="caja">
 <div class="cols">
 <div><img class="grupo" src="/img/grupo-hga-blanco.svg" width="133" height="104" alt="Grupo HGA" loading="lazy"></div>
-${pieCentro(aracena, 'a')}
-${pieCentro(calanas, 'c')}
+${pieCentro(aracena, 'hga-formacion-negativo')}
+${pieCentro(calanas, 'hga-andevalo-negativo')}
 <div><h2>Más información</h2><ul><li><a href="/convocatorias">Convocatorias</a></li><li><a href="/cursos">Cursos y precios</a></li><li><a href="/preguntas-frecuentes">Preguntas frecuentes</a></li><li><a href="/contacto">Contacto</a></li></ul></div>
 <div><h2>Síguenos</h2><ul><li><a href="${empresa.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${empresa.facebook}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${empresa.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 </div>
 <div class="base"><span>${empresa.razonSocial} · NIF\u00a0${empresa.nif}</span><a href="/aviso-legal">Aviso legal</a><a href="/politica-de-privacidad">Política de privacidad</a><a href="/politica-de-cookies">Política de cookies</a></div>
 </div></footer>
-<nav class="barra" aria-label="WhatsApp de cada centro">${centros.map((c) => `<a class="${c.id}" href="${wa(c)}" target="_blank" rel="noopener" aria-label="WhatsApp ${c.localidad}">${iWa}${c.localidad}</a>`).join('')}</nav>
+<nav class="barra" aria-label="WhatsApp de cada centro">${centros.map((c) => `<a class="${c.id}" href="${wa(c)}" target="_blank" rel="noopener" >${iWa}WhatsApp ${c.localidad}</a>`).join('')}</nav>
 </body>
 </html>
 `;
