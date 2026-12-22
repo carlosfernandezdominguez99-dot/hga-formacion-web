@@ -8,6 +8,11 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/prl-itc",
+      "destination": "/cursos",
+      "statusCode": 302
+    },
+    {
       "source": "/cursos-autoescuela-aracena-huelva",
       "destination": "/autoescuela",
       "statusCode": 301
@@ -384,37 +389,37 @@
     },
     {
       "source": "/cursos-prevencion-riesgos-laborales-en-aracena-huelva",
-      "destination": "/prl-itc",
-      "statusCode": 301
+      "destination": "/cursos",
+      "statusCode": 302
     },
     {
       "source": "/tienda/categoria/5/cursos-prevencion-riesgos-laborales-en-aracena-huelva",
-      "destination": "/prl-itc",
-      "statusCode": 301
+      "destination": "/cursos",
+      "statusCode": 302
     },
     {
       "source": "/formacion-bonificada-y-programada-para-empresas",
-      "destination": "/prl-itc",
+      "destination": "/transporte-profesional#bonificada",
       "statusCode": 301
     },
     {
       "source": "/formacionbonificada",
-      "destination": "/prl-itc",
+      "destination": "/transporte-profesional#bonificada",
       "statusCode": 301
     },
     {
       "source": "/las-empresas-eligen-hga-para-formar-a-sus-trabajadores",
-      "destination": "/prl-itc",
+      "destination": "/transporte-profesional#bonificada",
       "statusCode": 301
     },
     {
       "source": "/las-empresas-se-forman-con-hga-en-2019",
-      "destination": "/prl-itc",
+      "destination": "/transporte-profesional#bonificada",
       "statusCode": 301
     },
     {
       "source": "/consultoria-en-movilidad-trafico-y-seguridad-vial",
-      "destination": "/prl-itc",
+      "destination": "/contacto",
       "statusCode": 301
     },
     {

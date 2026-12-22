@@ -12,19 +12,18 @@ const AREAS = [
   ['autoescuela', ico('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M5.500 18.200l4.200-4.200M18.500 18.200 14.300 14"/>'), 'Coche, moto, remolque, camión y autobús, con prácticas adaptadas a tu horario.', [['/autoescuela#coche', 'Coche'], ['/autoescuela#moto', 'Moto'], ['/autoescuela#remolque', 'Remolque'], ['/autoescuela#camion', 'Camión, tráiler y autobús'], ['/autoescuela#recuperacion-de-puntos', 'Recuperar puntos']]],
   ['transporte', ico('<path d="M2 6h12v10H2zM14 9.500h4l4 3.500v3h-8z"/><circle cx="6.500" cy="17.500" r="2" fill="#fff"/><circle cx="17.500" cy="17.500" r="2" fill="#fff"/>'), 'La formación que te exige el sector para trabajar como conductor profesional.', [['/transporte-profesional#cap-inicial', 'CAP inicial'], ['/transporte-profesional#cap-renovacion', 'Renovar el CAP'], ['/transporte-profesional#cap-ampliacion', 'Ampliar el CAP'], ['/transporte-profesional#adr', 'ADR']]],
   ['agroganadera', ico('<circle cx="7.500" cy="15.500" r="4.500"/><circle cx="7.500" cy="15.500" r="1"/><circle cx="19" cy="17.500" r="2.500"/><path d="M5 11V4h7l2 7h6.500v4M12 16h4.500M17 11V7"/>'), 'Los certificados que piden en el campo y en el transporte de animales.', [['/formacion-agroganadera#bienestar-animal-transporte', 'Bienestar animal'], ['/formacion-agroganadera#fitosanitarios', 'Fitosanitarios'], ['/formacion-agroganadera#biocidas', 'Biocidas']]],
-  ['prl', ico('<path d="M12 3l7 3v5c0 5-3.200 7.600-7 9.700C8.200 18.600 5 16 5 11V6l7-3z"/><path d="M9 12l2 2 4-4"/>'), 'Prevención de riesgos para cumplir con la normativa de tu actividad.', [['/prl-itc', 'Cursos para empresas'], ['/prl-itc#bonificada', 'Formación bonificada']]],
 ];
 const euros = (p) => Number((p.match(/[\d.]+(?= €)/) || ['0'])[0].replace('.', ''));
 const desde = (a) => { const n = cursos[a].cursos.map((k) => euros(k.precio)).filter(Boolean); return n.length ? `<span>desde</span> ${Math.min(...n)} €` : '<span>Precio a consultar</span>'; };
-const areas = `<div class="grid-4">${AREAS.map(([a, i, d, l]) => `<article class="tile">${i}<h3><a href="${cursos[a].url}">${cursos[a].nombre}</a></h3><p>${d}</p><ul>${l.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul><p class="from">${desde(a)}</p></article>`).join('')}</div>`;
+const areas = `<div class="grid-3">${AREAS.map(([a, i, d, l]) => `<article class="tile">${i}<h3><a href="${cursos[a].url}">${cursos[a].nombre}</a></h3><p>${d}</p><ul>${l.map(([u, n]) => `<li><a href="${u}">${n}</a></li>`).join('')}</ul><p class="from">${desde(a)}</p></article>`).join('')}</div>`;
 
-const SUBAREA = { autoescuela: 'Permisos de conducir', transporte: 'CAP y ADR', agroganadera: 'Certificados obligatorios del sector', prl: 'Prevención de riesgos laborales' };
+const SUBAREA = { autoescuela: 'Permisos de conducir', transporte: 'CAP y ADR', agroganadera: 'Certificados obligatorios del sector' };
 const tabla = (area, h = 'h2') => `<section class="tabla"><div class="tabla-cab"><${h}><a href="${cursos[area].url}">${cursos[area].nombre}</a></${h}><span>${SUBAREA[area]}</span></div><ul>${cursos[area].cursos.map((k) => `<li><a href="${cursos[area].url}#${k.id}"><span class="n">${k.nombre}<small>${k.resumen}</small></span><span class="p">${k.precio}</span></a></li>`).join('')}</ul></section>`;
 
 const curso = (k) => `<article class="curso" id="${k.id}"><div><h3>${k.nombre}</h3><p class="res">${k.resumen}</p><p class="tex">${k.texto}</p>${k.detalles.length ? `<ul class="detalles">${k.detalles.map((d) => `<li>${d}</li>`).join('')}</ul>` : ''}</div>
 <div class="lado"><p class="p">${k.precio}</p><p class="preg">Preguntar por WhatsApp</p><div class="fila">${botonesWa(`quiero información sobre: ${k.nombre}.`)}</div></div></article>`;
 const grupoCursos = (n, ks, id = '') => `<section class="tabla"${id ? ` id="${id}"` : ''}><div class="tabla-cab"><h2>${n}</h2></div>${ks.map(curso).join('')}</section>`;
-const notaPrecios = '<p class="nota">Precios orientativos por persona. Antes de matricularte te confirmamos el importe final, qué tasas incluye y las clases prácticas que necesitas.</p>';
+const notaPrecios = '<p class="nota">Precios orientativos por persona. Antes de matricularte te confirmamos el importe final y las clases prácticas que necesitas.</p>';
 
 const activas = convocatorias.filter((c) => c.inicio >= hoy).sort((a, b) => a.inicio.localeCompare(b.inicio));
 const fecha = (f) => new Date(`${f}T12:00:00`).toLocaleDateString('es-ES', { day: 'numeric', month: 'long' });
@@ -59,12 +58,12 @@ const cabeceraCentro = (c, texto) => `<section class="comarca oscuro de-${c.id}"
 const llegar = (c, otro) => `<div class="head"><h2>Cómo llegar</h2><p>${c.direccion}, ${c.localidad}.</p></div>${mapa(c)}<p class="otro">¿Te queda más cerca ${otro.localidad}? <a href="${urlCentro(otro)}">Ver el centro de ${otro.localidad}</a></p>`;
 
 const faqs = [
-  ['¿Qué se imparte en cada centro?', 'Lo mismo en los dos: autoescuela, transporte profesional, formación agroganadera y PRL-ITC. En Calañas damos prioridad al transporte: CAP, ADR, camión, tráiler y autobús.'],
+  ['¿Qué se imparte en cada centro?', 'Lo mismo en los dos: autoescuela, transporte profesional y formación agroganadera. En Calañas damos prioridad al transporte: CAP, ADR, camión, tráiler y autobús.'],
   ['¿Cada cuánto hay que renovar el CAP?', 'Cada cinco años, con un curso de 35 horas. No lo dejes para el último mes: las plazas son limitadas y hay épocas en las que se llenan.'],
   ['Se me ha caducado el CAP, ¿puedo renovarlo?', 'Sí, con el mismo curso de renovación. Mientras esté caducado no puedes trabajar como conductor profesional, así que escríbenos con tu fecha de caducidad y buscamos el grupo más cercano.'],
   ['¿Qué necesito para sacarme el ADR?', 'Tener el permiso de conducir en vigor, hacer el curso y aprobar el examen oficial. Al ADR básico se le pueden sumar cisternas, explosivos y radiactivos.'],
   ['¿Qué permisos necesito para trabajar con un camión?', 'El permiso C para el camión rígido y el C+E para el tráiler. Si vas a transportar mercancías como profesión, también el CAP inicial. Si ya tienes alguno, cuéntanoslo y te decimos por dónde seguir.'],
-  ['¿Los precios incluyen las tasas?', 'Depende del curso. El permiso B incluye tasas y gestión del expediente. El CAP y el ADR no incluyen las tasas oficiales. En cada curso lo indicamos, y antes de matricularte te lo confirmamos.'],
+  ['¿Los precios incluyen las tasas?', 'Depende del curso. Los permisos de conducir incluyen la tasa de la DGT y la gestión del expediente. El CAP y el ADR no incluyen las tasas oficiales. En cada curso lo indicamos, y antes de matricularte te lo confirmamos.'],
   ['¿Se puede pagar a plazos?', 'El CAP inicial se puede pagar en tres cuotas y el de ampliación también admite pago fraccionado. Pregúntanos por el resto.'],
   ['¿Mi empresa puede bonificar la formación?', 'En la mayoría de los cursos sí, con los créditos de formación de FUNDAE. Nosotros hacemos la gestión.'],
   ['He perdido puntos del carné, ¿qué hago?', 'Con el curso de sensibilización y reeducación vial recuperas hasta 4 puntos si todavía te queda alguno. Si te has quedado sin ninguno, te ayudamos a recuperar el permiso.'],
@@ -76,22 +75,21 @@ const faqSchema = (l) => ({ '@type': 'FAQPage', mainEntity: l.map(([q, a]) => ({
 const permisos = cursos.autoescuela.cursos.filter((k) => k.codigo);
 
 const CABINA = img('conductora-cabina', [480, 900], 'Conductora sonriendo al volante de su vehículo', 900, 945, '(max-width: 900px) 100vw, 540px', 'fetchpriority="high"');
-const CASCO = img('casco', [640, 1200], 'Trabajadora con casco, gafas y ropa de alta visibilidad', 1200, 800, '(max-width: 900px) 100vw, 540px', 'fetchpriority="high"');
 const GRUPOS = [['coche', 'Coche', ['B']], ['moto', 'Moto', ['A1', 'A2', 'A']], ['remolque', 'Remolque', ['B96', 'B+E']], ['camion', 'Camión, tráiler y autobús', ['C', 'C+E', 'D']]];
 
 const COCHE = '<picture><source media="(max-width: 900px)" srcset="/img/cabecera-movil-520.webp 520w, /img/cabecera-movil-900.webp 900w" sizes="100vw"><img src="/img/cabecera-1200.webp" srcset="/img/cabecera-1200.webp 1200w, /img/cabecera-1976.webp 1976w" sizes="130vw" width="1976" height="796" alt="Coche de la autoescuela HGA" fetchpriority="high"></picture>';
 const hero = ({ foto, etiqueta, h1, texto, ctas, extra = '' }) => `<section class="hero oscuro">${foto}<div class="caja">${etiqueta}<h1>${h1}</h1><p class="sub">${texto}</p>${ctas}${extra}</div></section>`;
 
-const RUTA = [['/autoescuela', 'Autoescuela', 'Coche, moto, camión y autobús'], ['/transporte-profesional', 'Transporte profesional', 'CAP y ADR'], ['/formacion-agroganadera', 'Agroganadera', 'Bienestar animal y aplicadores'], ['/prl-itc', 'PRL-ITC', 'Prevención de riesgos']];
+const RUTA = [['/autoescuela', 'Autoescuela', 'Coche, moto, camión y autobús'], ['/transporte-profesional', 'Transporte profesional', 'CAP y ADR'], ['/formacion-agroganadera', 'Agroganadera', 'Bienestar animal y aplicadores']];
 
 const inicio = {
   archivo: 'index', url: '/', centros,
   titulo: 'Autoescuela y formación en Aracena y Calañas (Huelva) | HGA',
-  descripcion: 'Autoescuela en Aracena y en Calañas: carné de coche, moto, camión, tráiler y autobús, CAP y ADR en Huelva, formación agroganadera y PRL-ITC. Escríbenos.',
+  descripcion: 'Autoescuela en Aracena y en Calañas: carné de coche, moto, camión, tráiler y autobús, CAP y ADR en Huelva y formación agroganadera. Escríbenos.',
   cuerpo: hero({
     foto: COCHE, etiqueta: '<p class="label">Aracena · Calañas</p>',
     h1: 'Los centros de formación de <em>la Sierra</em> y <em class="oro">el Andévalo</em> para conducir y trabajar',
-    texto: 'Autoescuela, transporte profesional, formación agroganadera y PRL-ITC. Cuatro áreas, dos centros y un mismo equipo.',
+    texto: 'Autoescuela, transporte profesional y formación agroganadera. Tres áreas, dos centros y un mismo equipo.',
     ctas: `<div class="fila"><a class="boton aracena" href="/cursos">Ver cursos y precios</a>${centros.map((c) => `<a class="boton claro" href="tel:+34${c.telefono}">${iTel}Llamar a ${c.localidad}</a>`).join('')}</div>`,
     extra: `<ul class="ruta">${RUTA.map(([u, n, d]) => `<li><a href="${u}"><b>${n}</b><span>${d}</span></a></li>`).join('')}</ul>`,
   }) + `${banner}
@@ -119,7 +117,8 @@ const transporte = {
   titulo: 'CAP y ADR en Huelva: cursos en Aracena y Calañas | HGA',
   descripcion: 'CAP inicial, renovación y ampliación, y ADR de mercancías peligrosas en Huelva. Cursos en Aracena y Calañas para conductores profesionales.',
   cuerpo: interior({ miga: 'Transporte profesional', h1: 'CAP y ADR para conductores profesionales', texto: 'La formación que te exige el sector, en Aracena y en Calañas. Clases con casos reales de tacógrafo y tiempos de conducción.', mas: saltos('transporte'), foto: `<div class="foto">${CABINA}</div>` })
-    + `<section class="cuerpo"><div class="caja">${grupoCursos('Cursos', cursos.transporte.cursos)}${grupoCursos('Los carnés que van con el CAP', permisos.filter((k) => ['C', 'C+E', 'D'].includes(k.codigo)).map((k) => ({ ...k, id: `con-${k.id}` })))}${notaPrecios}</div></section>`,
+    + `<section class="cuerpo"><div class="caja">${grupoCursos('Cursos', cursos.transporte.cursos)}${grupoCursos('Los carnés que van con el CAP', permisos.filter((k) => ['C', 'C+E', 'D'].includes(k.codigo)).map((k) => ({ ...k, id: `con-${k.id}` })))}${notaPrecios}</div></section>
+<section class="seccion suave" id="bonificada"><div class="caja grid-2 ancha"><div><p class="label">Para empresas</p><h2>Formación bonificada con FUNDAE</h2></div><div><p>Las empresas con trabajadores en plantilla disponen cada año de un crédito para formación. Con él se puede cubrir gran parte del curso, y a veces todo.</p><p>Nos encargamos de la gestión. Sirve para el CAP, el ADR o los cursos agroganaderos de tu equipo.</p><div class="fila">${botonesWa('tengo una empresa y quiero información sobre formación bonificada.', true)}</div></div></div></section>`,
 };
 
 const agro = {
@@ -130,21 +129,12 @@ const agro = {
     + `<section class="cuerpo"><div class="caja">${grupoCursos('Cursos', cursos.agroganadera.cursos)}${notaPrecios}</div></section>`,
 };
 
-const prl = {
-  archivo: 'prl-itc', url: '/prl-itc', miga: 'PRL-ITC', centros,
-  titulo: 'Cursos PRL-ITC y formación bonificada en Huelva | HGA',
-  descripcion: 'Cursos de prevención de riesgos laborales e ITC para empresas en Aracena y Calañas (Huelva). Formación bonificada con FUNDAE: hacemos la gestión.',
-  cuerpo: interior({ miga: 'PRL-ITC', h1: 'Prevención a la medida de tu empresa', texto: 'Cada actividad tiene sus riesgos y su normativa. Preparamos el curso según lo que hacéis, en Aracena o en Calañas.', foto: `<div class="foto">${CASCO}</div>` })
-    + `<section class="cuerpo"><div class="caja">${grupoCursos('Cursos', cursos.prl.cursos)}</div></section>
-<section class="seccion suave" id="bonificada"><div class="caja grid-2 ancha"><div><p class="label">Para empresas</p><h2>Formación bonificada con FUNDAE</h2></div><div><p>Las empresas con trabajadores en plantilla disponen cada año de un crédito para formación. Con él se puede cubrir gran parte del curso, y a veces todo.</p><p>Nos encargamos de la gestión. Sirve para PRL, y también para el CAP, el ADR o los cursos agroganaderos de tu equipo.</p><div class="fila">${botonesWa('tengo una empresa y quiero información sobre formación bonificada.', true)}</div></div></div></section>`,
-};
-
 const precios = {
   archivo: 'cursos', url: '/cursos', miga: 'Cursos y precios', centros,
   titulo: 'Cursos y precios en Aracena y Calañas | HGA Formación',
-  descripcion: 'Lista de cursos y precios orientativos de HGA en Aracena y Calañas: permisos de conducir, CAP, ADR, bienestar animal, fitosanitarios, biocidas y PRL-ITC.',
+  descripcion: 'Lista de cursos y precios orientativos de HGA en Aracena y Calañas: permisos de conducir, CAP, ADR, bienestar animal, fitosanitarios y biocidas.',
   cuerpo: interior({ miga: 'Cursos y precios', h1: 'Todo lo que ofrecemos, con su precio', texto: 'Los mismos cursos en nuestros dos centros. Entra en cada uno para ver qué incluye.', mas: `<nav class="saltos fuera" aria-label="Ir a un área">${AREAS.map(([a]) => `<a href="${cursos[a].url}">${cursos[a].nombre}</a>`).join('')}</nav>` })
-    + `<section class="cuerpo"><div class="caja">${['autoescuela', 'transporte', 'agroganadera', 'prl'].map((a) => tabla(a)).join('')}${notaPrecios}</div></section>`,
+    + `<section class="cuerpo"><div class="caja">${['autoescuela', 'transporte', 'agroganadera'].map((a) => tabla(a)).join('')}${notaPrecios}</div></section>`,
 };
 
 const convos = {
@@ -192,7 +182,7 @@ const preguntas = {
   cuerpo: interior({ miga: 'Preguntas frecuentes', h1: 'Las dudas que más nos llegan', texto: 'Si no encuentras la tuya, escríbenos por WhatsApp y te la resolvemos.' }) + `<section class="cuerpo"><div class="caja">${faqHtml(faqs)}</div></section>`,
 };
 
-const temas = ['Permiso de conducir', 'Camión, tráiler o autobús', 'CAP', 'ADR', 'Formación agroganadera', 'PRL-ITC o formación para mi empresa', 'Recuperación de puntos', 'Otra cosa'];
+const temas = ['Permiso de conducir', 'Camión, tráiler o autobús', 'CAP', 'ADR', 'Formación agroganadera', 'Formación para mi empresa', 'Recuperación de puntos', 'Otra cosa'];
 const contacto = {
   archivo: 'contacto', url: '/contacto', miga: 'Contacto', centros,
   titulo: 'Contacto: autoescuela en Aracena y Calañas | HGA',
@@ -219,4 +209,4 @@ const e404 = {
 
 const legalesPag = legales.map((l) => ({ ...l, sinCierre: true, cuerpo: interior({ miga: l.miga, h1: l.miga, texto: l.texto }) + `<section class="cuerpo"><div class="caja"><div class="legal">${l.html}</div></div></section>` }));
 
-export const paginas = [inicio, autoescuela, transporte, agro, prl, precios, convos, nuestros, pagAracena, pagCalanas, preguntas, contacto, ...legalesPag, e404];
+export const paginas = [inicio, autoescuela, transporte, agro, precios, convos, nuestros, pagAracena, pagCalanas, preguntas, contacto, ...legalesPag, e404];

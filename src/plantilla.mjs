@@ -23,7 +23,7 @@ export const img = (n, anchos, alt, w, h, sizes, extra = '') =>
   `<img src="/img/${n}-${anchos[0]}.webp" srcset="${anchos.map((a) => `/img/${n}-${a}.webp ${a}w`).join(', ')}" sizes="${sizes}" width="${w}" height="${h}" alt="${esc(alt)}" ${extra || 'loading="lazy" decoding="async"'}>`;
 
 const MENU = [['/', 'Inicio'], ['/cursos', 'Cursos y precios'], ['/convocatorias', 'Convocatorias'], ['/nuestros-centros', 'Nuestros centros'], ['/preguntas-frecuentes', 'Preguntas frecuentes'], ['/contacto', 'Contacto']];
-const DENTRO = { '/autoescuela': '/cursos', '/transporte-profesional': '/cursos', '/formacion-agroganadera': '/cursos', '/prl-itc': '/cursos', '/autoescuela-aracena': '/nuestros-centros', '/autoescuela-calanas': '/nuestros-centros' };
+const DENTRO = { '/autoescuela': '/cursos', '/transporte-profesional': '/cursos', '/formacion-agroganadera': '/cursos', '/autoescuela-aracena': '/nuestros-centros', '/autoescuela-calanas': '/nuestros-centros' };
 // Tamaño nativo de cada logo: a esta medida sus trazos caen en píxeles enteros y se ven nítidos
 // Los logos van ya dibujados para cada densidad de pantalla: con aceleración gráfica, Chrome pinta los SVG pequeños con dientes de sierra
 const logo = (f, w, h, alt, extra = '') => `<img src="/img/${f}-1x.webp" srcset="${[1, 1.25, 1.5, 1.75, 2, 3, 4].map((d) => `/img/${f}-${d}x.webp ${d}x`).join(', ')}" width="${w}" height="${h}" alt="${alt}"${extra}>`;
@@ -34,7 +34,7 @@ export const logoCentro = (c, extra = '', version = '', alt = c.nombre) => logo(
 const idC = (c) => `${DOMINIO}/#${c.id}`;
 const ficha = (c) => ({
   '@type': ['EducationalOrganization', 'LocalBusiness'], '@id': idC(c), name: c.nombre,
-  description: `Autoescuela y centro de formación en ${c.localidad} (Huelva): permisos de conducir, CAP, ADR, formación agroganadera y PRL-ITC.`,
+  description: `Autoescuela y centro de formación en ${c.localidad} (Huelva): permisos de conducir, CAP, ADR y formación agroganadera.`,
   url: `${DOMINIO}${urlCentro(c)}`, telephone: `+34${c.telefono}`, email: c.correo, image: `${DOMINIO}/img/og.jpg`,
   logo: `${DOMINIO}/img/${c.id === 'aracena' ? 'hga-formacion' : 'hga-andevalo'}.svg`,
   address: { '@type': 'PostalAddress', streetAddress: c.direccion, addressLocality: c.localidad, postalCode: c.cp, addressRegion: 'Huelva', addressCountry: 'ES' },
@@ -97,10 +97,10 @@ ${p.sinCierre ? '' : cierre}
 </main>
 <footer class="pie"><div class="caja">
 <div class="cols">
-<div>${logo('grupo-hga', 88, 72, 'Grupo HGA', ' class="grupo" loading="lazy"')}<p>Autoescuela, transporte profesional, formación agroganadera y PRL-ITC en Aracena y Calañas.</p></div>
+<div>${logo('grupo-hga', 88, 72, 'Grupo HGA', ' class="grupo" loading="lazy"')}<p>Autoescuela, transporte profesional y formación agroganadera en Aracena y Calañas.</p></div>
 ${pieCentro(aracena)}
 ${pieCentro(calanas)}
-<div><h2>Cursos</h2><ul><li><a href="/autoescuela">Autoescuela</a></li><li><a href="/transporte-profesional">CAP y ADR</a></li><li><a href="/formacion-agroganadera">Agroganadera</a></li><li><a href="/prl-itc">PRL-ITC</a></li><li><a href="/convocatorias">Convocatorias</a></li></ul></div>
+<div><h2>Cursos</h2><ul><li><a href="/autoescuela">Autoescuela</a></li><li><a href="/transporte-profesional">CAP y ADR</a></li><li><a href="/formacion-agroganadera">Agroganadera</a></li><li><a href="/convocatorias">Convocatorias</a></li></ul></div>
 <div><h2>Síguenos</h2><ul><li><a href="${empresa.instagram}" target="_blank" rel="noopener">Instagram</a></li><li><a href="${empresa.facebook}" target="_blank" rel="noopener">Facebook</a></li><li><a href="${empresa.linkedin}" target="_blank" rel="noopener">LinkedIn</a></li></ul></div>
 </div>
 <div class="base"><span>${empresa.razonSocial} · NIF\u00a0${empresa.nif}</span><a href="/aviso-legal">Aviso legal</a><a href="/politica-de-privacidad">Política de privacidad</a><a href="/politica-de-cookies">Política de cookies</a></div>

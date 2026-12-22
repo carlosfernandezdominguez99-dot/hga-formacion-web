@@ -12,7 +12,7 @@ cpSync('src/js/web.js', 'public/web.js');
 const css = leer('src/estilos.css', 'utf8').replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '');
 // Los navegadores guardan las imágenes un mes: la huella hace que un logo o mapa cambiado se vea al momento
 const huella = (_, f) => `/img/${f}?v=${createHash('md5').update(leer(`src/estatico/img/${f}`)).digest('hex').slice(0, 8)}`;
-for (const p of paginas) writeFileSync(`public/${p.archivo}.html`, documento(p, css).replace(/(?<=")\/img\/([\w-]+\.svg)(?=")/g, huella).replace(/\/img\/([\w.-]+x\.webp)/g, huella).replace(/(\d) (kg|kW|cc|CV|€|%|horas|puntos|cuotas)/g, '$1\u00a0$2').replace(/(<h[123][^>]*>[^<]*)PRL-ITC/g, '$1<span class="nowrap">PRL-ITC</span>'));
+for (const p of paginas) writeFileSync(`public/${p.archivo}.html`, documento(p, css).replace(/(?<=")\/img\/([\w-]+\.svg)(?=")/g, huella).replace(/\/img\/([\w.-]+x\.webp)/g, huella).replace(/(\d) (kg|kW|cc|CV|€|%|horas|puntos|cuotas)/g, '$1\u00a0$2'));
 
 const indexables = paginas.filter((p) => !p.noindex);
 writeFileSync('public/sitemap.xml',
